@@ -1,0 +1,1658 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ondernemersanalyse — Supply Chain Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #f5f2ec;
+    --warm: #e8e2d7;
+    --accent: #c84b2f;
+    --accent2: #2d5a8e;
+    --gold: #b8860b;
+    --green: #2d6a4f;
+    --muted: #6b6560;
+    --rule: #d4cec6;
+    --card: #fff;
+    --code: #1e2030;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 3px solid var(--accent);
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    margin-right: 1rem;
+    color: var(--accent);
+  }
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 1rem 0.85rem;
+    white-space: nowrap;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+  nav a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,75,47,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #fff;
+  }
+  .hero-stat .label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+  section { padding: 4rem 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* TOP 20 TABLE */
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 1.5rem;
+  }
+  .score-table thead tr {
+    background: var(--ink);
+    color: #fff;
+  }
+  .score-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.75rem 0.6rem;
+    text-align: center;
+    font-weight: 500;
+  }
+  .score-table th:first-child { text-align: left; padding-left: 1rem; }
+  .score-table td {
+    padding: 0.65rem 0.6rem;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+  .score-table td:first-child {
+    text-align: left;
+    padding-left: 1rem;
+    font-weight: 500;
+    font-size: 0.85rem;
+  }
+  .score-table tr:nth-child(even) td { background: rgba(0,0,0,0.018); }
+  .score-table tr:hover td { background: rgba(200,75,47,0.05); }
+  .total-score {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-right: 0.4rem;
+    background: var(--warm);
+    color: var(--muted);
+  }
+  .rank-badge.gold { background: #b8860b; color: #fff; }
+  .rank-badge.silver { background: #888; color: #fff; }
+  .rank-badge.bronze { background: #8b4513; color: #fff; }
+  .rank-badge.top5 { background: var(--accent2); color: #fff; }
+
+  /* SCORE DOTS */
+  .dot-score {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    align-items: center;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .dot.filled { background: var(--accent); }
+  .dot.empty { background: var(--rule); }
+
+  /* IDEA CARDS */
+  .idea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .idea-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .idea-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .idea-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .idea-card.featured::before { background: var(--gold); }
+  .idea-card.featured { border-color: rgba(184,134,11,0.3); }
+
+  .idea-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .idea-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .idea-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .idea-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tag.marge { background: rgba(45,106,79,0.12); color: var(--green); }
+  .tag.schaal { background: rgba(45,90,142,0.12); color: var(--accent2); }
+  .tag.b2b { background: rgba(200,75,47,0.1); color: var(--accent); }
+  .tag.laag { background: rgba(0,0,0,0.06); color: var(--muted); }
+
+  /* DEEP DIVE */
+  .deep-dive {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .deep-dive-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .deep-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .deep-title-block .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+  .deep-title-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .deep-title-block p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.4rem;
+  }
+  .deep-body { padding: 1.75rem 2rem; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  .info-block {}
+  .info-block .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+  .info-block p, .info-block ul {
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .info-block ul { padding-left: 1.1rem; }
+  .info-block ul li { margin-bottom: 0.2rem; }
+
+  .metric-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .metric {
+    flex: 1;
+    min-width: 100px;
+    background: var(--warm);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    text-align: center;
+  }
+  .metric .val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+  .metric .lbl {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.2rem;
+  }
+
+  .revenue-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .rev-block {
+    background: linear-gradient(135deg, var(--warm) 0%, #fff 100%);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .rev-block .year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .rev-block .amount {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  /* 90-DAY PLAN */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.35rem;
+    top: 0.5rem;
+    bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.68rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--card);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-week {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-action {
+    font-weight: 500;
+    font-size: 0.88rem;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-detail {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* WINNER SECTION */
+  .winner-banner {
+    background: linear-gradient(135deg, #0f1117 0%, #1a2035 100%);
+    color: #fff;
+    border-radius: 10px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .winner-banner::after {
+    content: '★';
+    position: absolute;
+    right: 2rem;
+    top: 1rem;
+    font-size: 8rem;
+    color: rgba(184,134,11,0.08);
+    line-height: 1;
+  }
+  .winner-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+  .winner-banner h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .winner-banner p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* KPI TABLE */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .kpi-card {
+    background: var(--warm);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+  }
+  .kpi-card .kpi-name {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+  }
+  .kpi-card .kpi-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .kpi-card .kpi-target {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* RISK TABLE */
+  .risk-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .risk-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 0.8rem;
+    background: var(--warm);
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .risk-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .risk-level {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .risk-hoog { background: rgba(200,75,47,0.12); color: var(--accent); }
+  .risk-midden { background: rgba(184,134,11,0.12); color: var(--gold); }
+  .risk-laag { background: rgba(45,106,79,0.12); color: var(--green); }
+
+  /* INVESTMENT TABLE */
+  .invest-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .invest-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 0.8rem;
+    background: var(--ink);
+    color: rgba(255,255,255,0.7);
+    text-align: left;
+    font-weight: 500;
+  }
+  .invest-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .invest-table tr:last-child td {
+    font-weight: 600;
+    background: var(--warm);
+    border-bottom: none;
+  }
+  .amount-col { text-align: right; font-family: 'DM Mono', monospace; }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(200,75,47,0.07);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1.25rem 0;
+    font-size: 0.88rem;
+  }
+  .callout strong { color: var(--accent); }
+
+  .callout-blue {
+    background: rgba(45,90,142,0.07);
+    border-left: 3px solid var(--accent2);
+  }
+  .callout-blue strong { color: var(--accent2); }
+
+  .callout-green {
+    background: rgba(45,106,79,0.07);
+    border-left: 3px solid var(--green);
+  }
+  .callout-green strong { color: var(--green); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .revenue-timeline { grid-template-columns: 1fr; }
+    .deep-dive-header { flex-direction: column; gap: 0.75rem; }
+    .score-table { font-size: 0.72rem; }
+    .metric-row { gap: 0.5rem; }
+  }
+
+  /* PRINT / SPACING */
+  p + p { margin-top: 0.75rem; }
+  h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin: 1.25rem 0 0.5rem;
+    color: var(--ink);
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 1.5rem 0;
+  }
+
+  /* GROWTH STEPS */
+  .phase-block {
+    border-left: 2px solid var(--rule);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .phase-block .phase-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .phase-block .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .phase-block p, .phase-block ul {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .phase-block ul { padding-left: 1rem; }
+  .phase-block ul li { margin-bottom: 0.25rem; color: var(--ink); }
+
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Ondernemersanalyse</span>
+  <a href="#top20">Top 20</a>
+  <a href="#top5">Top 5 Persoonlijk</a>
+  <a href="#diepgang">Diepgang</a>
+  <a href="#winnaar">Winnaar</a>
+  <a href="#plan12">12-maandenplan</a>
+  <a href="#kpis">KPI's</a>
+  <a href="#risico">Risico</a>
+  <a href="#30dagen">Eerste 30 dagen</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-tag">Supply Chain Manager → Ondernemer</div>
+    <h1>Van werkplaats<br>naar <em>serieus MKB</em></h1>
+    <p class="hero-sub">Een volledige analyse van de meest kansrijke productie-, assemblage- en dienstverleningsondernemingen die vanuit een garage gestart kunnen worden met €3.000 startbudget — speciaal afgestemd op een Supply Chain Professional met 20 uur per week beschikbaar.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><div class="num">20</div><div class="label">Geanalyseerde modellen</div></div>
+      <div class="hero-stat"><div class="num">€3.000</div><div class="label">Startbudget</div></div>
+      <div class="hero-stat"><div class="num">5</div><div class="label">Persoonlijke top</div></div>
+      <div class="hero-stat"><div class="num">1</div><div class="label">Uitgewerkt winnaarplan</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP 20 SECTIE -->
+<section id="top20">
+<div class="container">
+  <div class="section-tag">Analyse · Ranking</div>
+  <div class="section-title">Top 20 — Kansrijkste opties</div>
+  <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;">Scores zijn op schaal 1–10. Totaalscore = gewogen gemiddelde. Criteria: winstpotentieel (WP), schaalbaarheid (SC), voorspelbaarheid omzet (VO), concurrentiepositie (CP), toekomstbestendigheid (TB), profielgeschiktheid (PG), opbouw naast baan (NB).</p>
+
+  <div style="overflow-x:auto;">
+  <table class="score-table">
+    <thead>
+      <tr>
+        <th style="min-width:200px;">Businessmodel</th>
+        <th>WP</th>
+        <th>SC</th>
+        <th>VO</th>
+        <th>CP</th>
+        <th>TB</th>
+        <th>PG</th>
+        <th>NB</th>
+        <th>Totaal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="rank-badge gold">1</span>Kabelassemblage (B2B)</td>
+        <td>8</td><td>8</td><td>9</td><td>7</td><td>9</td><td>9</td><td>8</td>
+        <td><span class="total-score" style="color:var(--gold)">8.3</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge silver">2</span>Fulfilment / Kitting voor webshops</td>
+        <td>7</td><td>9</td><td>8</td><td>6</td><td>8</td><td>9</td><td>8</td>
+        <td><span class="total-score" style="color:#888">7.9</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge bronze">3</span>Industriële kitting & pre-assembly</td>
+        <td>8</td><td>7</td><td>9</td><td>8</td><td>9</td><td>9</td><td>7</td>
+        <td><span class="total-score" style="color:#8b4513">8.1</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge top5">4</span>Aftermarket onderdelen (remanufacturing)</td>
+        <td>9</td><td>7</td><td>7</td><td>7</td><td>9</td><td>7</td><td>6</td>
+        <td><span class="total-score" style="color:var(--accent2)">7.4</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge top5">5</span>Voorraadbeheer als dienst (3PL-mini)</td>
+        <td>7</td><td>8</td><td>9</td><td>7</td><td>8</td><td>10</td><td>8</td>
+        <td><span class="total-score" style="color:var(--accent2)">8.1</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">6</span>Productassemblage voor fabrikanten</td>
+        <td>7</td><td>7</td><td>8</td><td>7</td><td>8</td><td>8</td><td>6</td>
+        <td><span class="total-score">7.3</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">7</span>Technische reiniging / onderhoudsdienst</td>
+        <td>7</td><td>6</td><td>8</td><td>7</td><td>8</td><td>7</td><td>7</td>
+        <td><span class="total-score">7.1</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">8</span>Label/verpakking coatings & ompakken</td>
+        <td>6</td><td>8</td><td>8</td><td>6</td><td>7</td><td>8</td><td>8</td>
+        <td><span class="total-score">7.3</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">9</span>PCB / elektronisch testen & inspecteren</td>
+        <td>8</td><td>6</td><td>7</td><td>8</td><td>8</td><td>6</td><td>5</td>
+        <td><span class="total-score">6.9</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">10</span>Niche verpakkingsoplossingen (industrieel)</td>
+        <td>7</td><td>7</td><td>7</td><td>6</td><td>8</td><td>7</td><td>7</td>
+        <td><span class="total-score">7.0</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">11</span>Gereedschapsonderhoud & -calibratie</td>
+        <td>6</td><td>5</td><td>8</td><td>7</td><td>9</td><td>6</td><td>7</td>
+        <td><span class="total-score">6.9</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">12</span>Werkplaatsservice voor ZZP-technicians</td>
+        <td>6</td><td>6</td><td>7</td><td>6</td><td>8</td><td>7</td><td>6</td>
+        <td><span class="total-score">6.6</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">13</span>Niche productie smeermiddelen/compounds</td>
+        <td>8</td><td>7</td><td>7</td><td>6</td><td>8</td><td>6</td><td>5</td>
+        <td><span class="total-score">6.7</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">14</span>Eindcontrole & kwaliteitsinspectie (B2B)</td>
+        <td>7</td><td>6</td><td>8</td><td>7</td><td>8</td><td>8</td><td>7</td>
+        <td><span class="total-score">7.3</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">15</span>Maatwerk kabelbomen automotive</td>
+        <td>8</td><td>6</td><td>7</td><td>7</td><td>7</td><td>7</td><td>5</td>
+        <td><span class="total-score">6.7</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">16</span>3D-printen voor industrie (jigs/fixtures)</td>
+        <td>7</td><td>6</td><td>6</td><td>6</td><td>7</td><td>6</td><td>6</td>
+        <td><span class="total-score">6.3</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">17</span>Verbruiksproducten B2B (klanten-label)</td>
+        <td>7</td><td>7</td><td>7</td><td>5</td><td>8</td><td>6</td><td>6</td>
+        <td><span class="total-score">6.6</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">18</span>Spare-parts kit samenstelling voor dealers</td>
+        <td>7</td><td>7</td><td>8</td><td>7</td><td>8</td><td>8</td><td>7</td>
+        <td><span class="total-score">7.4</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">19</span>Explosieveilig / ATEX component assemblage</td>
+        <td>9</td><td>5</td><td>7</td><td>9</td><td>9</td><td>5</td><td>4</td>
+        <td><span class="total-score">6.8</span></td>
+      </tr>
+      <tr>
+        <td><span class="rank-badge">20</span>Documentbeheer & labelconformiteit dienst</td>
+        <td>5</td><td>6</td><td>8</td><td>6</td><td>7</td><td>7</td><td>8</td>
+        <td><span class="total-score">6.7</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- TOP 5 PERSOONLIJK -->
+<section id="top5">
+<div class="container">
+  <div class="section-tag">Persoonlijke selectie</div>
+  <div class="section-title">Top 5 — Beste match voor jouw profiel</div>
+
+  <div class="idea-grid">
+
+    <div class="idea-card featured">
+      <div class="idea-number">Rang #1 — Sterk aanbevolen</div>
+      <div class="idea-title">Industriële kitting & pre-assembly dienst</div>
+      <div class="idea-desc">Je assembleert/kits productonderdelen voor fabrikanten, OEM's of onderhoudsbedrijven die dit willen uitbesteden. Denk: onderhoudskit per machine, installatieset per product, spare parts box per klant.</div>
+      <div class="idea-tags">
+        <span class="tag marge">Marge 35–55%</span>
+        <span class="tag b2b">B2B</span>
+        <span class="tag schaal">Schaalbaar</span>
+      </div>
+    </div>
+
+    <div class="idea-card featured">
+      <div class="idea-number">Rang #2 — Sterk aanbevolen</div>
+      <div class="idea-title">Kabelassemblage (industrieel/maritiem)</div>
+      <div class="idea-desc">Confectie van custom kabels, kabelsets en aansluitingen voor machinebouwers, scheepsbouw, installatietechnici of agri-sector. Repetitief, nauwkeurig, hoge toetredingsdrempel door kennis + certificering.</div>
+      <div class="idea-tags">
+        <span class="tag marge">Marge 40–60%</span>
+        <span class="tag b2b">B2B</span>
+        <span class="tag schaal">Schaalbaar</span>
+      </div>
+    </div>
+
+    <div class="idea-card featured">
+      <div class="idea-number">Rang #3 — Aanbevolen</div>
+      <div class="idea-title">Mini 3PL / Voorraadbeheer als dienst</div>
+      <div class="idea-desc">Je beheert voorraad, doet orderpicking en verzendt namens 3–8 kleine webshops of importeurs. Jouw supply chain-kennis is hier direct te gelde te maken. Terugkerende maandelijkse fee model.</div>
+      <div class="idea-tags">
+        <span class="tag marge">Marge 30–45%</span>
+        <span class="tag b2b">B2B</span>
+        <span class="tag schaal">Schaalbaar</span>
+      </div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-number">Rang #4 — Interessant</div>
+      <div class="idea-title">Fulfilment + kitting voor niche webshops</div>
+      <div class="idea-desc">Combinatie van opslag, orderpicking, kitting en verzending voor webshops die te klein zijn voor grote fulfilment centers maar een betrouwbare partner nodig hebben. Ingang via Marktplaats / KvK leads.</div>
+      <div class="idea-tags">
+        <span class="tag marge">Marge 25–40%</span>
+        <span class="tag b2b">B2B</span>
+        <span class="tag schaal">Schaalbaar</span>
+      </div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-number">Rang #5 — Interessant</div>
+      <div class="idea-title">Spare-parts kit assemblage voor dealers/OEM</div>
+      <div class="idea-desc">Dealers en OEM's moeten onderhoudskits, onderdelensets of instalpakketten leveren. Jij assembleert en verpakt deze op contract — repeterend, voorspelbaar, te standaardiseren in een proces.</div>
+      <div class="idea-tags">
+        <span class="tag marge">Marge 30–50%</span>
+        <span class="tag b2b">B2B</span>
+        <span class="tag schaal">Schaalbaar</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout-blue callout" style="margin-top:2rem;">
+    <strong>Waarom deze 5?</strong> Elk van deze modellen speelt direct in op jouw Supply Chain achtergrond (voorraadbeheer, inkooplogistiek, processen), zijn B2B met terugkerende omzet, hebben hoge toetredingsdrempels voor nieuwe concurrenten, zijn niet gevoelig voor AI, en zijn volledig vanuit een garagewerkplaats op te bouwen met jouw budget.
+  </div>
+</div>
+</section>
+
+<!-- DIEPGANG TOP 3 -->
+<section id="diepgang">
+<div class="container">
+  <div class="section-tag">Uitgebreide analyse</div>
+  <div class="section-title">Diepgang — Top 3 modellen</div>
+
+  <!-- KITTING -->
+  <div class="deep-dive">
+    <div class="deep-dive-header">
+      <div class="deep-number">01</div>
+      <div class="deep-title-block">
+        <div class="label">Rang #1 — Persoonlijke voorkeur</div>
+        <h3>Industriële kitting & pre-assembly</h3>
+        <p>Samengestelde productpakketten voor fabrikanten, OEM's en onderhoudsbedrijven</p>
+      </div>
+    </div>
+    <div class="deep-body">
+
+      <div class="metric-row">
+        <div class="metric"><div class="val">35–55%</div><div class="lbl">Brutomarge</div></div>
+        <div class="metric"><div class="val">20–30%</div><div class="lbl">Nettomarge</div></div>
+        <div class="metric"><div class="val">€1.200–1.800</div><div class="lbl">Startinvestering</div></div>
+        <div class="metric"><div class="val">Hoog</div><div class="lbl">Toekomstbestendigheid</div></div>
+        <div class="metric"><div class="val">Laag</div><div class="lbl">AI-gevoeligheid</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Businessmodel</div>
+          <p>Je assembleert op contractbasis onderhouds-, installatie- of spare-parts kits voor industriële klanten. Klanten leveren componenten of jij inkoopt en assembleert. Facturatie per eenheid of per uur + materiaal. Contracten zijn terugkerend.</p>
+        </div>
+        <div class="info-block">
+          <div class="label">Doelgroep</div>
+          <ul>
+            <li>Machinebouwers / OEM's (5–50 pers.)</li>
+            <li>Onderhoudsbedrijven (technische dienst)</li>
+            <li>Importeurs van industriële apparatuur</li>
+            <li>Dealers met service-abonnementen</li>
+            <li>Agri-sector / food processing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Probleem dat het oplost</div>
+          <p>Fabrikanten en dealers willen focussen op hun kernproduct. De kitting van onderhoudspakketten is tijdrovend, vergt ruimte, en is niet hun kerncompetentie. Ze besteden dit liever uit aan een betrouwbare vaste partner die dit procesmatig aanpakt.</p>
+        </div>
+        <div class="info-block">
+          <div class="label">Marktvraag in NL/EU</div>
+          <p>De Nederlandse maakindustrie telt ca. 15.000 MKB-fabrikanten. Vrijwel allemaal hebben ze service-/onderhoudspakketten. De markt voor lichte assemblage-uitbesteding in Nederland is structureel onderbediend voor het MKB-segment. In Duitsland, België en Scandinavië vergelijkbaar.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Startinvestering (gespecificeerd)</div>
+          <ul>
+            <li>Werkbank + stellingkast: €300–500</li>
+            <li>Labelprinter + scanner: €250–400</li>
+            <li>Weegschalen (precisie): €80–150</li>
+            <li>Handgereedschap + sealapparaat: €150–250</li>
+            <li>Inkomstenbelasting/KvK/verzekering: €200</li>
+            <li>Reserve werkkapitaal: €400–600</li>
+            <li><strong>Totaal: ±€1.400–2.100</strong></li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <div class="label">Benodigde ruimte</div>
+          <p>15–30 m² garage is ruim voldoende voor de eerste fase. Schone, droge omgeving essentieel. Bij groei naar 2–3 medewerkers: 50–80 m² gewenst. Geen bijzondere vergunningen vereist voor assemblage van niet-gevaarlijke goederen.</p>
+          <div class="label" style="margin-top:0.75rem;">Benodigde vaardigheden</div>
+          <ul>
+            <li>Procesontwerp (jij hebt dit al)</li>
+            <li>Voorraadbeheer (jij hebt dit al)</li>
+            <li>Kwaliteitscontrole basisniveau</li>
+            <li>Sales naar B2B-inkoop (leerbaar)</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="revenue-timeline">
+        <div class="rev-block">
+          <div class="year">Jaar 1</div>
+          <div class="amount">€25.000–45.000</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">Neveninkomen, 1–3 klanten</div>
+        </div>
+        <div class="rev-block">
+          <div class="year">Jaar 3</div>
+          <div class="amount">€90.000–160.000</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">Fulltime + 1 part-timer</div>
+        </div>
+        <div class="rev-block">
+          <div class="year">Jaar 5</div>
+          <div class="amount">€200.000–400.000</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">Klein team, meerdere contracten</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h4>90-dagenstappenplan</h4>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1–2</div>
+          <div class="timeline-action">Werkplaats inrichten + KvK registratie</div>
+          <div class="timeline-detail">Stel werkbank op. Koop basisgereedschap. Registreer als eenmanszaak. Sluit een aansprakelijkheidsverzekering af (AEGON / Interpolis ZZP pakket, ±€35/mnd).</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 2–4</div>
+          <div class="timeline-action">Doelgroep identificeren + 30 koude benaderingen</div>
+          <div class="timeline-detail">Zoek via KvK-databank of LinkedIn 30 machinebouwers of technische importeurs (5–50 pers.) in jouw regio. Benader inkoop-/operationsmanager. Vraag naar uitbesteding van kitassemblage. Gratis proefrun aanbieden voor eerste klant.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 4–6</div>
+          <div class="timeline-action">Eerste proeforder accepteren</div>
+          <div class="timeline-detail">Voer een proefbatch uit voor één klant (gratis of kostprijs). Documenteer je proces fotografisch. Maak een eenvoudige werkinstructiekaart. Vraag om een schriftelijke evaluatie.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 6–10</div>
+          <div class="timeline-action">Eerste betaalde contract sluiten + tarieven vaststellen</div>
+          <div class="timeline-detail">Stel een eenvoudige raamovereenkomst op. Hanteer prijs per kit + installatiekosten. Streef naar minimale ordergrootte (bijv. 50 kits/mnd). Factuur met 30 dagen betalingstermijn.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 10–13</div>
+          <div class="timeline-action">Tweede klant binnenhalen + proces documenteren</div>
+          <div class="timeline-detail">Gebruik de referentie van klant 1. Bouw een eenvoudige SOP (Standard Operating Procedure) per kittype. Stel een simpel voorraadbeheer-spreadsheet op. Overweeg een labelprinter aan te schaffen voor professionele uitstraling.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KABELASSEMBLAGE -->
+  <div class="deep-dive">
+    <div class="deep-dive-header">
+      <div class="deep-number">02</div>
+      <div class="deep-title-block">
+        <div class="label">Rang #2 — Hoge marge, toetredingsdrempel</div>
+        <h3>Kabelassemblage (industrieel)</h3>
+        <p>Confectie van custom kabelsets voor machinebouw, maritiem, agri en installatietechniek</p>
+      </div>
+    </div>
+    <div class="deep-body">
+
+      <div class="metric-row">
+        <div class="metric"><div class="val">40–60%</div><div class="lbl">Brutomarge</div></div>
+        <div class="metric"><div class="val">25–35%</div><div class="lbl">Nettomarge</div></div>
+        <div class="metric"><div class="val">€1.800–2.800</div><div class="lbl">Startinvestering</div></div>
+        <div class="metric"><div class="val">Zeer hoog</div><div class="lbl">Toekomstbestendigheid</div></div>
+        <div class="metric"><div class="val">Zeer laag</div><div class="lbl">AI-gevoeligheid</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Businessmodel</div>
+          <p>Je produceert custom kabelsets op bestelling voor technische bedrijven. Klanten leveren een tekening (of jij maakt deze op basis van specificaties). Jij inkoopt kabel, connectoren en aansluitmateriaal en assembleert. Facturatie per settype per batch.</p>
+        </div>
+        <div class="info-block">
+          <div class="label">Waarom hoge toetredingsdrempel</div>
+          <p>Klanten hechten enorm aan betrouwbaarheid van leverancier, constante kwaliteit en kennis van normen (IEC, UL, ROHS). Eenmaal gecertificeerd en geaccepteerd als leverancier, switch je zelden. De kennis van connectoren, crimpen en isolatie is niet triviaal — dit weerhoudt makkelijke nieuwe toetreders.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Benodigde machines/gereedschap</div>
+          <ul>
+            <li>Automatische afrol-/afkortzaag (optioneel jaar 2): €500–1.500</li>
+            <li>Handcrimptools (meerdere types): €150–400</li>
+            <li>Kabelschiller: €60–120</li>
+            <li>Testapparaat kabelcontinuïteit: €80–200</li>
+            <li>Labelprinter (warmteoverdracht): €200–400</li>
+            <li>Werkbank + kabelboom bord: €300–500</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <div class="label">Vaardigheden te leren</div>
+          <ul>
+            <li>Crimptechniek (weekend cursus / YouTube)</li>
+            <li>Kennis IEC-normen kabelassemblage</li>
+            <li>Lezen van elektrische schema's</li>
+            <li>Kwaliteitscontrole kabelsets (doorgangsmeting)</li>
+          </ul>
+          <div style="margin-top:0.75rem;font-size:0.82rem;color:var(--muted)">
+            Leertijd: 2–4 weken voor basisniveau. Cursus "Kabelassemblage & connectorentechniek" bij o.a. Fenedex of SOMA beschikbaar.
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-timeline">
+        <div class="rev-block"><div class="year">Jaar 1</div><div class="amount">€20.000–40.000</div></div>
+        <div class="rev-block"><div class="year">Jaar 3</div><div class="amount">€100.000–200.000</div></div>
+        <div class="rev-block"><div class="year">Jaar 5</div><div class="amount">€250.000–500.000</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Concurrentiepositie:</strong> In Nederland zijn er enkele grotere kabelassemblagebedrijven (Bakker Sliedrecht, KEC, Sonepar), maar het MKB-segment (kleine batches, snelle levertijden, flexibele specificaties) is chronisch onderbediend. Grote partijen weigeren kleine orders. Dit is jouw ingang.
+      </div>
+
+      <h4>90-dagenstappenplan</h4>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1–3</div>
+          <div class="timeline-action">Basisvaardigheden aanleren + startmateriaal kopen</div>
+          <div class="timeline-detail">Koop crimptools, testapparaat en startvoorraad connectoren/kabel bij Farnell, RS Components of Mouser. Oefen op schrootmateriaal. Bekijk de volledige YouTube-serie van Amphenol en Deutsch over DT-connectors.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3–6</div>
+          <div class="timeline-action">Eerste klant benaderen via LinkedIn/cold outreach</div>
+          <div class="timeline-detail">Zoek machinebouwers, installatiebedrijven of agri-dealers in jouw regio. Vraag of ze kabelsets inkopen en of ze openstaan voor een tweede leverancier. Bied een sample-set aan voor kostprijs.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 6–10</div>
+          <div class="timeline-action">Sample order + kwaliteitsborging</div>
+          <div class="timeline-detail">Produceer een kleine proefbatch. Laat testen door klant. Stel een simpel kwaliteitsregister bij (welke test uitgevoerd, operator, datum). Vraag om goedkeuring als approved supplier.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 10–13</div>
+          <div class="timeline-action">Raamcontract + leveranciersbeoordeling</div>
+          <div class="timeline-detail">Stel een eenvoudig raamcontract op. Vraag klant om te worden opgenomen in hun approved vendor list. Bied een levertijdgarantie (bijv. 5 werkdagen). Begin met tweede klant te prospecteren.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI 3PL -->
+  <div class="deep-dive">
+    <div class="deep-dive-header">
+      <div class="deep-number">03</div>
+      <div class="deep-title-block">
+        <div class="label">Rang #3 — Perfecte profielfit</div>
+        <h3>Mini 3PL / Voorraadbeheer als dienst</h3>
+        <p>Opslag, picking, packing en verzending namens kleine webshops en importeurs</p>
+      </div>
+    </div>
+    <div class="deep-body">
+
+      <div class="metric-row">
+        <div class="metric"><div class="val">30–45%</div><div class="lbl">Brutomarge</div></div>
+        <div class="metric"><div class="val">18–28%</div><div class="lbl">Nettomarge</div></div>
+        <div class="metric"><div class="val">€800–1.500</div><div class="lbl">Startinvestering</div></div>
+        <div class="metric"><div class="val">Hoog</div><div class="lbl">Toekomstbestendigheid</div></div>
+        <div class="metric"><div class="val">Laag</div><div class="lbl">AI-gevoeligheid</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Businessmodel</div>
+          <p>Je beheert de fysieke voorraad van 3–8 kleine webshops in jouw garage. Klanten sturen producten naar jou toe. Jij ontvangt, controleert, slaat op en verwerkt orders zodra ze binnenkomen. Facturatie: maandelijkse opslagfee (per m³ of pallet) + pick & pack fee per order + verzendkostendoorbelasting.</p>
+        </div>
+        <div class="info-block">
+          <div class="label">Waarom hier vraag naar is</div>
+          <p>Webshops met 20–200 orders per dag zijn te groot voor thuisopslag maar te klein voor Bol.com Logistiek, Amazon FBA of grote 3PL's (die minimumcontracten van €1.500/mnd eisen). Dit gat in de markt is groot en structureel. Jouw supply chain-kennis maakt je direct geloofwaardig.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-block">
+          <div class="label">Tariefstructuur (richtlijn)</div>
+          <ul>
+            <li>Opslagfee: €15–25/m² per maand</li>
+            <li>Ontvangst per pallet: €15–25</li>
+            <li>Pick & pack per order: €1,50–3,00</li>
+            <li>Kitting per kit: €0,50–2,00 extra</li>
+            <li>Retourverwerking: €2,50–5,00 per stuks</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <div class="label">Concurrentiepositie</div>
+          <p>Grote 3PL's (DHL, Bleckmann, Fiege) bedienen enterprise-klanten. Kleine aanbieders zijn er weinig en vaak onprofessioneel. Als jij een simpel WMS/spreadsheet bijhoudt, tijdig pickt en goed communiceert, ben je al beter dan 80% van de kleine concurrenten.</p>
+        </div>
+      </div>
+
+      <div class="revenue-timeline">
+        <div class="rev-block"><div class="year">Jaar 1</div><div class="amount">€18.000–35.000</div></div>
+        <div class="rev-block"><div class="year">Jaar 3</div><div class="amount">€70.000–130.000</div></div>
+        <div class="rev-block"><div class="year">Jaar 5</div><div class="amount">€150.000–300.000</div></div>
+      </div>
+
+      <div class="callout-green callout">
+        <strong>Supply chain troef:</strong> Jouw dagelijkse werk als Supply Chain Planning Manager is de perfecte referentie. Prospect-klanten zullen direct vertrouwen hebben in iemand die professioneel met voorraadbeheer werkt — dit is jouw sterkste verkoopargument op dag één.
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- WINNAAR SECTIE -->
+<section id="winnaar">
+<div class="container">
+  <div class="section-tag">Persoonlijk advies</div>
+  <div class="section-title">Als ik in jouw situatie zat — dit zou ik starten</div>
+
+  <div class="winner-banner">
+    <div class="winner-tag">★ Aanbeveling #1</div>
+    <h3>Industriële kitting &amp; pre-assembly<br>als gespecialiseerde B2B-dienst</h3>
+    <p>Dit is het businessmodel dat het beste aansluit op jouw achtergrond, budget, beschikbare tijd en ambitie om te groeien naar een volwaardig MKB-bedrijf. Hieronder vind je het volledige 12-maandenplan.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="info-block">
+      <div class="label">Waarom dit model — 6 redenen</div>
+      <ul>
+        <li><strong>Directe profielfit:</strong> voorraadbeheer, procesoptimalisatie en inkoop zijn de exacte vaardigheden die klanten van jou verwachten en die jij al hebt.</li>
+        <li><strong>Lage startdrempel:</strong> met €1.200–1.800 ben je operationeel. Geen dure machines nodig.</li>
+        <li><strong>Terugkerende omzet:</strong> contracten lopen maanden tot jaren. Geen eenmalige transacties.</li>
+        <li><strong>Niet AI-vervangbaar:</strong> fysieke assemblage, kwaliteitscontrole en klantspecifieke aanpassingen blijven handwerk.</li>
+        <li><strong>Schaalbaar zonder jou:</strong> je kunt part-timers inzetten zodra het proces gedocumenteerd is.</li>
+        <li><strong>20 uur/week realistisch:</strong> je werkt in batches, niet reactief. Planbaar naast fulltime baan.</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <div class="label">Verschil met generieke assemblage</div>
+      <p>Positioneer jezelf <em>niet</em> als algemeen assemblage-bedrijf maar als <strong>supply chain-gedreven kitting specialist</strong> die ook voorraadbeheer van de componenteninkoop overneemt. Dit geeft je een hoger tarief, een sterkere propositie en meer klantbinding dan een eenvoudige assemblagedienst.</p>
+      <p style="margin-top:0.75rem;">Jij bent de persoon die het warehouse-probleem van de klant oplost — niet alleen de handen die een kit samenstelt.</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- 12-MAANDENPLAN -->
+<section id="plan12">
+<div class="container">
+  <div class="section-tag">Uitvoerbaar plan</div>
+  <div class="section-title">Volledig 12-maandenplan</div>
+
+  <!-- INVESTERING -->
+  <h4>Investeringsplan — Startbudget €3.000</h4>
+  <div style="overflow-x:auto;margin:1rem 0 2rem;">
+  <table class="invest-table">
+    <thead>
+      <tr>
+        <th>Post</th>
+        <th>Specificatie</th>
+        <th class="amount-col">Bedrag</th>
+        <th>Prioriteit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Werkbank (robuust)</td>
+        <td>Metaalframe, blad 200×70 cm (Gamma/Bouwmaat)</td>
+        <td class="amount-col">€180–280</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Stelling/rekken</td>
+        <td>Boltless stellingen 180×90 cm ×2</td>
+        <td class="amount-col">€120–200</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Labelprinter</td>
+        <td>Zebra GK420d of Brother QL-820NWB</td>
+        <td class="amount-col">€180–280</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Barcodescanner</td>
+        <td>Honeywell of Datalogic USB-scanner</td>
+        <td class="amount-col">€60–100</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Precisieweegschalen</td>
+        <td>0.1g nauwkeurig (voor componentencontrole)</td>
+        <td class="amount-col">€60–100</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Handgereedschap</td>
+        <td>Schroevendraaier set, tang, mes, maatband, telmachine</td>
+        <td class="amount-col">€80–150</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Sealmachine</td>
+        <td>Impulse sealer voor poly-zakken</td>
+        <td class="amount-col">€40–80</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Verbruiksmateriaal start</td>
+        <td>Poly-zakken, bubbeltjesfolie, dozen, tape, labels</td>
+        <td class="amount-col">€80–120</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>KvK-registratie</td>
+        <td>Eenmanszaak</td>
+        <td class="amount-col">€75</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Aansprakelijkheidsverzekering</td>
+        <td>Zakelijk AVB (6 maanden vooruit)</td>
+        <td class="amount-col">€150–220</td>
+        <td>Direct</td>
+      </tr>
+      <tr>
+        <td>Website (basis)</td>
+        <td>WordPress of Squarespace + domein (1 jaar)</td>
+        <td class="amount-col">€100–180</td>
+        <td>Maand 1</td>
+      </tr>
+      <tr>
+        <td>Software WMS-basis</td>
+        <td>Sortly Pro of eenvoudig Excel/Notion setup</td>
+        <td class="amount-col">€0–120</td>
+        <td>Maand 1–2</td>
+      </tr>
+      <tr>
+        <td>Reserve werkkapitaal</td>
+        <td>Onvoorziene kosten, eerste inkooporder</td>
+        <td class="amount-col">€500–700</td>
+        <td>Buffer</td>
+      </tr>
+      <tr>
+        <td><strong>TOTAAL</strong></td>
+        <td><strong>Ruim binnen budget</strong></td>
+        <td class="amount-col"><strong>€1.625–2.605</strong></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- OPERATIONEEL PROCES -->
+  <h4>Operationeel proces (hoe een order eruitziet)</h4>
+  <div class="phase-block" style="border-color:var(--accent);">
+    <div class="phase-label">Stap 1</div>
+    <div class="phase-title">Klantonboarding & kitspecificatie</div>
+    <p>Klant verstrekt BOM (Bill of Materials) per kit. Jij maakt een werkinstructiekaart (lamineer deze). Afspraak over minimale ordergrootte, levertijd en prijs per kit. Contract voor 6–12 maanden.</p>
+  </div>
+  <div class="phase-block">
+    <div class="phase-label">Stap 2</div>
+    <div class="phase-title">Inkoopbeheer componenten</div>
+    <p>Jij beheert de inkoopplanning en de aanvoer van componenten (of klant levert consignment stock). Je hebt voldoende voorraad voor 2–4 weken productie. Reorderpunten zijn ingesteld per component.</p>
+  </div>
+  <div class="phase-block">
+    <div class="phase-label">Stap 3</div>
+    <div class="phase-title">Productie (kitting)</div>
+    <p>Per batch: tel componenten, controleer kwaliteit, assembleer kit, sluit af (zak/doos), label (serienummer + batch), weeg eindproduct voor completheidscontrole. Registreer in je simpele WMS.</p>
+  </div>
+  <div class="phase-block">
+    <div class="phase-label">Stap 4</div>
+    <div class="phase-title">Eindcontrole & uitlevering</div>
+    <p>Visuele eindcontrole per batch (steekproef). Batch-bon bijgesloten in doos. Klant ontvangt levering met pakbon. Digitale leverdocumentatie per mail. Factuur verstuurd bij uitlevering.</p>
+  </div>
+  <div class="phase-block">
+    <div class="phase-label">Stap 5</div>
+    <div class="phase-title">Klantrapportage & facturatie</div>
+    <p>Maandelijks rapport naar klant: geleverde aantallen, voorraadinventarisatie, eventuele afwijkingen. Factuur per order of per maand. Gebruik Moneybird of FactuurSturen (gratis/goedkoop voor start).</p>
+  </div>
+
+  <!-- VERKOOPSTRATEGIE -->
+  <h4>Verkoopstrategie</h4>
+  <div class="two-col">
+    <div class="info-block">
+      <div class="label">Kanalen (jaar 1)</div>
+      <ul>
+        <li><strong>LinkedIn direct outreach</strong> — inkoop- en operations-managers bij machinebouwers, importeurs, OEM's (jouw netwerk is hier direct inzetbaar)</li>
+        <li><strong>KvK-database</strong> — filter op SBI-code 28xx (machinefabrikanten), 3–50 pers., regio t/m 100 km</li>
+        <li><strong>Referral via je eigen werkgever</strong> — zijn er leveranciers of partners die kitting-werk uitbesteden?</li>
+        <li><strong>Beurs Maintenance Ahoy / Indumation</strong> — zichtbaar zijn in de industrie</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <div class="label">Propositie / pitch (1 alinea)</div>
+      <p style="font-style:italic;color:var(--ink);background:var(--warm);padding:0.85rem;border-radius:6px;font-size:0.85rem;line-height:1.6;">
+        "Wij assembleren uw onderhouds- en installatiepakketten op contractbasis — betrouwbaar, schaalbaar en kostenefficiënt. Als Supply Chain professional begrijpen wij uw voorraad- en planningsproblemen. U ontvangt uw kits op tijd, volledig gedocumenteerd, zodat uw team zich kan richten op wat echt telt."
+      </p>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">Streef naar 2–4 klanten in jaar 1 met terugkerende orders. Één grote klant (€30–50k/jaar) is al een stevige basis.</div>
+    </div>
+  </div>
+
+  <!-- GROEIPLAN -->
+  <h4>Groeiplan in fasen</h4>
+  <div class="phase-block" style="border-color:var(--accent);">
+    <div class="phase-label">Fase 1 — Maand 1–6</div>
+    <div class="phase-title">Validatie & eerste contract</div>
+    <ul>
+      <li>KvK registreren, werkplaats inrichten, eerste outreach</li>
+      <li>1–2 betalende klanten met terugkerende order</li>
+      <li>Omzet: €0–15.000</li>
+      <li>Doel: processen valideren, klantfeedback verzamelen</li>
+    </ul>
+  </div>
+  <div class="phase-block" style="border-color:var(--accent2);">
+    <div class="phase-label">Fase 2 — Maand 7–18</div>
+    <div class="phase-title">Stabiele omzet + schaalbaarheid voorbereiden</div>
+    <ul>
+      <li>3–5 actieve klanten, terugkerende contracten</li>
+      <li>Processen volledig gedocumenteerd (SOP's per kittype)</li>
+      <li>Eerste part-timer (10–15 uur/week) of familie inzetten</li>
+      <li>Overweeg uitbreiding naar tweede dienst (bijv. mini-3PL)</li>
+      <li>Omzet: €40.000–80.000 (jaar 2)</li>
+    </ul>
+  </div>
+  <div class="phase-block" style="border-color:var(--green);">
+    <div class="phase-label">Fase 3 — Maand 19–36</div>
+    <div class="phase-title">Schaal & beslissing fulltime</div>
+    <ul>
+      <li>1–2 vaste medewerkers (flex / part-time)</li>
+      <li>Grotere ruimte huren (bedrijfsverzamelgebouw ±€400–600/mnd)</li>
+      <li>Omzet: €100.000–160.000</li>
+      <li>Beslissing: op dit punt kan de onderneming je huidige salaris evenaren of overtreffen</li>
+    </ul>
+  </div>
+  <div class="phase-block">
+    <div class="phase-label">Fase 4 — Jaar 4–5</div>
+    <div class="phase-title">Volwaardig MKB</div>
+    <ul>
+      <li>3–5 medewerkers, gespecialiseerde apparatuur</li>
+      <li>Meerdere sectoren (machinebouw, agri, maritiem)</li>
+      <li>Uitbreiden naar kabelassemblage of QC-diensten</li>
+      <li>Omzet: €200.000–400.000</li>
+    </ul>
+  </div>
+
+</div>
+</section>
+
+<!-- KPI'S -->
+<section id="kpis">
+<div class="container">
+  <div class="section-tag">Prestatie-indicatoren</div>
+  <div class="section-title">KPI's — Wat je wekelijks/maandelijks meet</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-name">Actieve contracten</div>
+      <div class="kpi-val">Mnd 6: ≥2</div>
+      <div class="kpi-target">Jaar 2: ≥5</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Maandomzet</div>
+      <div class="kpi-val">Mnd 6: €2.000+</div>
+      <div class="kpi-target">Jaar 2: €6.000+</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Brutomarge %</div>
+      <div class="kpi-val">≥35%</div>
+      <div class="kpi-target">Streefdoel: 45–50%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">On-time delivery</div>
+      <div class="kpi-val">≥95%</div>
+      <div class="kpi-target">Klantretentie-driver</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Kwaliteitsrejectie</div>
+      <div class="kpi-val">&lt;0.5%</div>
+      <div class="kpi-target">Per batch bijhouden</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Actieve prospects</div>
+      <div class="kpi-val">≥10 per mnd</div>
+      <div class="kpi-target">Nieuw contact/outreach</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Gemiddelde orderwaarde</div>
+      <div class="kpi-val">≥€500</div>
+      <div class="kpi-target">Jaar 2: ≥€1.500</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Uren besteed</div>
+      <div class="kpi-val">≤20 uur/week</div>
+      <div class="kpi-target">Tot personeel inzetten</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Klantretentie</div>
+      <div class="kpi-val">≥85%</div>
+      <div class="kpi-target">Per contractjaar</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-name">Debiteurendagen</div>
+      <div class="kpi-val">&lt;30 dagen</div>
+      <div class="kpi-target">Cashflow bewaken</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- RISICO ANALYSE -->
+<section id="risico">
+<div class="container">
+  <div class="section-tag">Risicoanalyse</div>
+  <div class="section-title">Risico's &amp; mitigatie</div>
+
+  <div style="overflow-x:auto;">
+  <table class="risk-table">
+    <thead>
+      <tr>
+        <th style="min-width:160px;">Risico</th>
+        <th>Kans</th>
+        <th>Impact</th>
+        <th style="min-width:220px;">Mitigatie</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Één klant te afhankelijk</strong></td>
+        <td><span class="risk-level risk-hoog">Hoog</span></td>
+        <td><span class="risk-level risk-hoog">Hoog</span></td>
+        <td>Nooit meer dan 40% omzet bij één klant. Altijd minimaal 3 actieve contracten nastreven.</td>
+      </tr>
+      <tr>
+        <td><strong>Te weinig tijd naast baan</strong></td>
+        <td><span class="risk-level risk-midden">Midden</span></td>
+        <td><span class="risk-level risk-midden">Midden</span></td>
+        <td>Batches plannen op vaste momenten (zaterdag). Productie in blokken. Part-timer inzetten zodra omzet het toelaat.</td>
+      </tr>
+      <tr>
+        <td><strong>Klant stopt contract</strong></td>
+        <td><span class="risk-level risk-midden">Midden</span></td>
+        <td><span class="risk-level risk-midden">Midden</span></td>
+        <td>Altijd 6-maandscontracten met opzegtermijn van 2 maanden. Spreid klantbasis. Prospecteer continu.</td>
+      </tr>
+      <tr>
+        <td><strong>Economische recessie</strong></td>
+        <td><span class="risk-level risk-laag">Laag</span></td>
+        <td><span class="risk-level risk-midden">Midden</span></td>
+        <td>Kitting van onderhoudspakketten is countercyclisch (bij recessie meer onderhoud, minder nieuw). Relatief recessiebestendig.</td>
+      </tr>
+      <tr>
+        <td><strong>Kwaliteitsklacht</strong></td>
+        <td><span class="risk-level risk-laag">Laag</span></td>
+        <td><span class="risk-level risk-hoog">Hoog</span></td>
+        <td>Altijd een eindcontrole-stap. Batchregistratie bijhouden. AVB-verzekering dekt productieschade. SOP's strict volgen.</td>
+      </tr>
+      <tr>
+        <td><strong>Ruimtegebrek bij groei</strong></td>
+        <td><span class="risk-level risk-midden">Midden</span></td>
+        <td><span class="risk-level risk-laag">Laag</span></td>
+        <td>Groei is voorzienbaar via ordervolume. Bij jaar 2–3 tijdig bedrijfsverzamelgebouw zoeken (150–300 m², €400–700/mnd).</td>
+      </tr>
+      <tr>
+        <td><strong>Prijsdruk concurrenten</strong></td>
+        <td><span class="risk-level risk-laag">Laag</span></td>
+        <td><span class="risk-level risk-laag">Laag</span></td>
+        <td>Positioneer op betrouwbaarheid, kwaliteit en supply chain-kennis — niet op prijs. Klanten die switchen voor €0,10/kit zijn niet de gewenste klanten.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout-blue callout" style="margin-top:1.5rem;">
+    <strong>Gevoeligheid voor AI & automatisering:</strong> Fysieke kitting, klantspecifieke assemblage en kwaliteitscontrole zijn in de komende 10–15 jaar niet te automatiseren op MKB-schaal. Robots die flexibele kitting uitvoeren (variërende productmixen, kleine batches) kosten €150.000–500.000 per opstelling. Jouw klanten — MKB-fabrikanten — zullen dit nooit zelf automatiseren. Dit is een structureel veilig segment.
+  </div>
+</div>
+</section>
+
+<!-- EERSTE 30 DAGEN -->
+<section id="30dagen">
+<div class="container">
+  <div class="section-tag">Directe actie</div>
+  <div class="section-title">Eerste 30 dagen — Concrete to-do's</div>
+
+  <div class="timeline" style="margin-left:0.5rem;">
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 1–3</div>
+      <div class="timeline-action">KvK registreren als eenmanszaak</div>
+      <div class="timeline-detail">Ga naar kvk.nl of een KvK-vestiging. Kies SBI-code 33120 (assemblage industrie) of 82990 (overige zakelijke dienstverlening). Kost €75 eenmalig. BTW-nummer aanvragen bij Belastingdienst (automatisch).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 2–5</div>
+      <div class="timeline-action">Zakelijke rekening openen</div>
+      <div class="timeline-detail">Bunq Business (€9/mnd) of Knab ZZP. Scheiding privé/zakelijk is direct fiscaal voordelig en professioneel. Open apart voor bedrijf.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 3–7</div>
+      <div class="timeline-action">Werkplaats opruimen en indelen</div>
+      <div class="timeline-detail">Maak een zone voor ontvangst, een zone voor productie en een zone voor uitlevering. Foto's maken voor je toekomstige website. Koop eerste gereedschap (werkbank, stelling, handtools) — max €600.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 5–10</div>
+      <div class="timeline-action">LinkedIn-profiel updaten + eerste 20 prospects identificeren</div>
+      <div class="timeline-detail">Voeg toe aan LinkedIn-profiel: "Oprichter [bedrijfsnaam] — Industriële kitting & pre-assembly diensten". Zoek via LinkedIn of KvK 20 machinebouwers / technische importeurs in jouw regio. Maak een simpele Excel-prospectlijst.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 10–15</div>
+      <div class="timeline-action">AVB-verzekering afsluiten</div>
+      <div class="timeline-detail">Aegon, Hiscox of Interpolis ZZP-pakket met bedrijfsaansprakelijkheid. Budget: ±€35–50/mnd. Vraag ook een productaansprakelijkheid-clausule aan.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 12–20</div>
+      <div class="timeline-action">Eerste 10 koude benaderingen sturen</div>
+      <div class="timeline-detail">Schrijf een korte, directe LinkedIn-message (geen essay). Richt op het probleem: "Ik zie dat veel machinebouwers kitting-werkzaamheden intern doen. Ik specialiseer me hierin als uitbestedingspartner. Zou je een kennismakingsgesprek van 20 minuten overwegen?" Stuur 10 berichten in week 2.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 20–25</div>
+      <div class="timeline-action">Labelprinter + basismateriaal bestellen</div>
+      <div class="timeline-detail">Zebra GK420d + 1000 labels: ±€220. Sealmachine: ±€50. Poly-zakken starter: ±€40. Barcodescanner: ±€70. Totaal ±€380 — dit is je eerste serieuze investering. Bestel bij Bol.com Zakelijk of Office Depot.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-week">Dag 25–30</div>
+      <div class="timeline-action">Eerste gesprek voeren + offertetemplate klaarzetten</div>
+      <div class="timeline-detail">Als iemand reageert: voer een discovery-call van 20 minuten. Luister naar hun kittingproces. Vraag: "Hoeveel kits assembleert uw team momenteel zelf per maand?" Daarna stuur je binnen 48 uur een simpele offerte (tarief per kit × verwacht volume per maand).</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:2rem;">
+    <strong>Eerlijk gezegd:</strong> het grootste risico is niet te weinig geld of te weinig tijd — het is uitstelgedrag. De eerste 30 dagen zijn de enige drempel die ertoe doet. Zet deze stappen in de eerste maand, dan heb je na 90 dagen vrijwel zeker jouw eerste klant. Na 18 maanden een echte onderneming.
+  </div>
+
+  <div class="callout-green callout">
+    <strong>Jouw grootste voordeel op dag 1:</strong> Als Supply Chain Planning Manager heb je al het vocabulaire, de geloofwaardigheid en het netwerk om direct serieus genomen te worden door inkopers en operations managers. De meeste concurrenten die kitting aanbieden zijn kleine assemblage-bedrijfjes zonder die achtergrond. Dit is jouw scherpste concurrentievoordeel — gebruik het in elke pitch.
+  </div>
+
+</div>
+</section>
+
+<footer>
+  Ondernemersanalyse — Opgesteld op basis van Supply Chain Professional profiel · Nederland · 2025<br>
+  Alle omzetprognoses zijn indicatief. Raadpleeg een accountant voor fiscale en juridische structurering.
+</footer>
+
+</body>
+</html>
